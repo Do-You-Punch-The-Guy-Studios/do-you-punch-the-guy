@@ -96,7 +96,7 @@ func changeQuestion() -> void:
 	currentQuestionIndex = nextQuestionIndex
 	nextQuestionIndex = questionIndexes.back()
 	questionIndexes.pop_back()
-	currentQuestionIndex =20;
+	currentQuestionIndex =23;
 	currentQuestion = questionScenes["question" + str(currentQuestionIndex)].instantiate()
 	self.add_child(currentQuestion)
 	nextButton.move_to_front();
@@ -122,18 +122,20 @@ func _nextButtonPressed():
 	nextButton.hide()
 	changeQuestion()
 		
-func openShop(shop):
+func openShop(shopContents: Dictionary):
 	punchArmScene.hide();
-	$Question.hide();
-	self.add_child(theShop.instantiate());
-	$TheShop.stockItems(shop);
-		
+	for label in find_children("*", "ScrollContainer", true, false):
+		label.hide()
+	var theShopInstance = theShop.instantiate()
+	theShopInstance.stock = shopContents
+	self.add_child(theShopInstance);
+	
 func modifyInventory(addOrRemove: String, itemName: String):
 	if(addOrRemove == 'add'):
 		if(!$PlayerInventory.visible):
 			$PlayerInventory.show();
 	$PlayerInventory.updateInventory(addOrRemove, itemName);
-
+	
 func _gameLoss(params = ""):
 	nextButton.hide();
 	var youLoseInstance = youLoseScene.instantiate()

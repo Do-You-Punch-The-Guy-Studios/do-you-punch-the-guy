@@ -1,14 +1,13 @@
-[gd_scene load_steps=7 format=3 uid="uid://byt4du8qknugo"]
+[gd_scene load_steps=6 format=3 uid="uid://byt4du8qknugo"]
 
-[ext_resource type="Texture2D" uid="uid://bggywibmcgm6f" path="res://shared/assets/theGuyface.png" id="1_lfu4s"]
-[ext_resource type="Texture2D" uid="uid://cxo2u2rgjq5qg" path="res://scenes/question22/assets/tacoTruck.png" id="1_r8tnb"]
-[ext_resource type="Script" uid="uid://ccbcm4so4j4jy" path="res://scenes/question22/question_22.gd" id="1_xpxw7"]
-[ext_resource type="Texture2D" uid="uid://b62op58vfseyn" path="res://shared/assets/theGuyBody.png" id="3_tqok1"]
-[ext_resource type="Texture2D" uid="uid://ch242dcvooimx" path="res://shared/assets/pow-effect.png" id="4_n7wxd"]
-[ext_resource type="Texture2D" uid="uid://bdakvotptkdq6" path="res://shared/assets/theGuyfacePunched.png" id="5_7gpte"]
+[ext_resource type="Script" uid="uid://ccbcm4so4j4jy" path="res://scenes/question22/question_22.gd" id="1_3jomh"]
+[ext_resource type="Texture2D" uid="uid://bggywibmcgm6f" path="res://shared/assets/theGuyface.png" id="2_0ndcv"]
+[ext_resource type="Texture2D" uid="uid://b62op58vfseyn" path="res://shared/assets/theGuyBody.png" id="3_uh01m"]
+[ext_resource type="Texture2D" uid="uid://bdakvotptkdq6" path="res://shared/assets/theGuyfacePunched.png" id="4_hri70"]
+[ext_resource type="Texture2D" uid="uid://cxo2u2rgjq5qg" path="res://scenes/question22/assets/tacoTruck.png" id="5_78v4g"]
 
 [node name="Question22" type="Node2D"]
-script = ExtResource("1_xpxw7")
+script = ExtResource("1_3jomh")
 
 [node name="background" type="ColorRect" parent="."]
 z_index = 1
@@ -16,6 +15,7 @@ offset_left = -28.0
 offset_top = -2.0
 offset_right = 1373.0
 offset_bottom = 831.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="theAction" type="Sprite2D" parent="."]
@@ -25,27 +25,20 @@ z_index = 1
 z_index = 2
 position = Vector2(836, 249)
 scale = Vector2(2, 2)
-texture = ExtResource("1_lfu4s")
+texture = ExtResource("2_0ndcv")
 
 [node name="TheGuyBody" type="Sprite2D" parent="theAction"]
 z_index = 1
 position = Vector2(837, 430)
 scale = Vector2(2, 2)
-texture = ExtResource("3_tqok1")
-
-[node name="PowEffect" type="Sprite2D" parent="theAction"]
-visible = false
-z_index = 4
-position = Vector2(843, 254.75)
-scale = Vector2(1.1240741, 1.1207455)
-texture = ExtResource("4_n7wxd")
+texture = ExtResource("3_uh01m")
 
 [node name="TheGuyfacePunched" type="Sprite2D" parent="theAction"]
 visible = false
 z_index = 2
 position = Vector2(845, 249)
 scale = Vector2(2.1323528, 1.9565217)
-texture = ExtResource("5_7gpte")
+texture = ExtResource("4_hri70")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="."]
 z_index = 1
@@ -93,4 +86,4 @@ text = "Wait...they have TACOS?!"
 z_index = 1
 position = Vector2(489, 394)
 scale = Vector2(0.58555555, 0.60555553)
-texture = ExtResource("1_r8tnb")
+texture = ExtResource("5_78v4g")

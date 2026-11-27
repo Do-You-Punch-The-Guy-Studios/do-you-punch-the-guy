@@ -75,46 +75,15 @@
 	"18": { 
 		"yesTags":["ASSHOLE", "WIN"],
 		"noTags":["LOSE"],
-		"onQuestion": false,
-		"onYes": {"inventory": "HOLYGRAIL", "setTimer": false, "animate": false, "shop": false},
-		"onNo": false,
-		"isActive": true
-	},
+		},
 	"19": {
-		"question":"The zombie apocalypse has arrived, society is in total chaos, a guy shambles up to you. Do you punch the guy?",
-		"yes": true,
-		"no": true,
-		"option3": false,
 		"yesTags":["PANIC"],
 		"noTags":["LOSE"],
-		"onQuestion": {"setTimer": 30, "inventory": false,  "animate": false, "shop": false},
-		"onYes": {"setTimer": false, "inventory": false,  "animate": "punchZombie", "shop": false},
-		"onNo": false,
-		"isActive": true
 	},
 	"20": {
-		"question":"Space... the final frontier, these are the voyages of the DO YOU PUNCH THE GUY?",
-		"yes": true,
-		"no": true,
-		"option3": false,
-		"yesTags":[],
-		"noTags":[],
-		"onQuestion": false,
-		"onYes": false,
-		"onNo": false,
-		"isActive": true
 	},
 	"21": {
-		"question":"You are on planet Zurn with your away team, the captain decides to remove his shirt in a gratuatist beefcake manner, do you punch the guy?",
-		"yes": true,
-		"no": true,
-		"option3": false,
 		"yesTags":["ASSHOLE", "UNDERSTANDABLE"],
-		"noTags":[],
-		"onQuestion": false,
-		"onYes": false,
-		"onNo": false,
-		"isActive": true
 	},
 	"22": {
 		"question":"You see a guy with a taco truck, do you punch the guy?",

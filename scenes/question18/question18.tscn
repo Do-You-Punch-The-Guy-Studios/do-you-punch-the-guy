@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bl4ilt7r0iahv"]
+[gd_scene load_steps=9 format=3 uid="uid://bl4ilt7r0iahv"]
 
 [ext_resource type="Script" uid="uid://chv0adrtkcc1s" path="res://scenes/question18/question_18.gd" id="1_1g5fr"]
 [ext_resource type="Texture2D" uid="uid://db13radvlavuq" path="res://scenes/question18/assets/adventurerHat.png" id="1_in4tr"]
@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://dafbavpocsp5" path="res://shared/assets/items/HolyGrail.png" id="2_t6y12"]
 [ext_resource type="Texture2D" uid="uid://bakq6sjqhqid6" path="res://scenes/question18/assets/Plinth.png" id="3_4p2he"]
 [ext_resource type="Texture2D" uid="uid://b62op58vfseyn" path="res://shared/assets/theGuyBody.png" id="3_ivd4t"]
-[ext_resource type="Texture2D" uid="uid://ch242dcvooimx" path="res://shared/assets/pow-effect.png" id="4_45mks"]
 [ext_resource type="Texture2D" uid="uid://c8ujmi2nvq5nl" path="res://scenes/question18/assets/VestHalf.png" id="4_666si"]
 [ext_resource type="Texture2D" uid="uid://bdakvotptkdq6" path="res://shared/assets/theGuyfacePunched.png" id="5_bp0oa"]
 
@@ -19,6 +18,7 @@ offset_left = -28.0
 offset_top = -2.0
 offset_right = 1373.0
 offset_bottom = 831.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="theAction" type="Sprite2D" parent="."]
@@ -35,13 +35,6 @@ z_index = 1
 position = Vector2(837, 430)
 scale = Vector2(2, 2)
 texture = ExtResource("3_ivd4t")
-
-[node name="PowEffect" type="Sprite2D" parent="theAction"]
-visible = false
-z_index = 4
-position = Vector2(843, 254.75)
-scale = Vector2(1.1240741, 1.1207455)
-texture = ExtResource("4_45mks")
 
 [node name="TheGuyfacePunched" type="Sprite2D" parent="theAction"]
 visible = false
