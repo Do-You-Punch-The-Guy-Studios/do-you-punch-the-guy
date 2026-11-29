@@ -1,6 +1,8 @@
 extends Node2D
 var tween: Tween
 
+@onready var leaveButton = $leave;
+
 var assets = {
 	"BEER": preload("res://shared/assets/items/beer.png"), 
 	"ICECREAM": preload("res://shared/assets/items/icecream.png"), 
@@ -14,6 +16,7 @@ var assets = {
 	}
 	
 var stock: Dictionary = {"BEER":0, "ICECREAM":0, "PUNCH":0, "RUTABAGA":0, "TACO":0, "GUY": 0, "TOTAL": 0}
+var price: Dictionary = {"BEER":2, "ICECREAM":2, "PUNCH":3, "RUTABAGA":5, "TACO":2, "GUY": 5, "HOLYGRAIL":1000, "COFFEE":7}
 
 @onready var inventoryContainer = $ShopItemsContainer/ItemsForSale;
 
@@ -23,8 +26,7 @@ func _ready() -> void:
 func stockItems(inventory:Dictionary):
 		for item in inventory:
 			var value = inventory[item]
-			createItemIconAndNumberAsset(item, value)
-	
+			createItemIconAndNumberAsset(item, value)	
 
 func updateInventory(addOrRemove: String, itemName: String):
 	if(addOrRemove == "add"):
@@ -77,6 +79,7 @@ func createItemIconAndNumberAsset(itemName: String, amount = 1):
 	texture_display.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	texture_display.custom_minimum_size = Vector2(64, 64)
 	texture_display.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	item_panel.tooltip_text = "$%s" % str(price[itemName])
 
 	var shader = Shader.new()
 	shader.code = """
@@ -126,7 +129,7 @@ func createItemIconAndNumberAsset(itemName: String, amount = 1):
 	row.add_child(label)
 	item_panel.mouse_entered.connect(_on_item_mouse_entered.bind(item_panel))
 	item_panel.mouse_exited.connect(_on_item_mouse_exited.bind(item_panel))
-	item_panel.gui_input.connect(_on_item_clicked.bind(itemName))
+	item_panel.gui_input.connect(_purchase_item.bind(itemName))
 
 	inventoryContainer.add_child(item_panel)
 
@@ -140,7 +143,7 @@ func updateItemNumberValue(itemName):
 		node.text='x %s' % [str(stock[itemName])]
 		
 		
-func _on_item_clicked(event: InputEvent, itemName: String):
+func _purchase_item(event: InputEvent, itemName: String):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		print("Clicked item: ", itemName)
 

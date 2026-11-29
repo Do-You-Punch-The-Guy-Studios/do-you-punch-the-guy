@@ -12,6 +12,7 @@ func _ready():
 	yesButton.pressed.connect(_yes_pressed);
 	noButton.pressed.connect(_no_pressed);
 	shop.pressed.connect(_shop_pressed);
+	parent.modifyInventory("add","TACO")
 
 func _yes_pressed():
 	parent._yes_pressed()

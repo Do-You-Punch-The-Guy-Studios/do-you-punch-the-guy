@@ -7,6 +7,8 @@ var questionIndexes: Array = [];
 var rng = RandomNumberGenerator.new();
 var questionInfo = {};
 var skip = true;
+var isPunchDrink = false;
+var theShopInstance;
 var choices = [
 	false, false, false, false, false, false, false, false, false, false, false,
 	false, false, false, false, false, false, false, false, false, false, false,
@@ -21,6 +23,7 @@ var choices = [
 ];
 
 @onready var nextButton = $NextButton;
+@onready var leaveButton = $leave;
 @onready var punchArmScene = $PunchArmScene;
 @onready var timerText = $TimerText;
 @onready var timer = $Timer;
@@ -69,6 +72,7 @@ func _process(_delta):
 
 func _ready():
 	timer.timeout.connect(_on_timer_timeout)
+	leaveButton.pressed.connect(closeShop);
 	nextButton.pressed.connect(_nextButtonPressed);
 	rng.randomize()
 
@@ -124,11 +128,21 @@ func _nextButtonPressed():
 		
 func openShop(shopContents: Dictionary):
 	punchArmScene.hide();
-	for label in find_children("*", "ScrollContainer", true, false):
+	leaveButton.show();
+	for label in find_children("Question", "Label", true, false):
 		label.hide()
-	var theShopInstance = theShop.instantiate()
+	theShopInstance = theShop.instantiate()
 	theShopInstance.stock = shopContents
 	self.add_child(theShopInstance);
+	$PlayerInventory.showTooltips();
+	
+func closeShop():
+	leaveButton.hide();
+	punchArmScene.show();
+	for label in find_children("Question", "Label", true, false):
+		label.show()
+	self.remove_child(theShopInstance)
+	$PlayerInventory.hideTooltips();
 	
 func modifyInventory(addOrRemove: String, itemName: String):
 	if(addOrRemove == 'add'):

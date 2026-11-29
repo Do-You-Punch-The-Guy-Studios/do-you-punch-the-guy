@@ -53,3 +53,12 @@ offset_right = 474.0
 offset_bottom = 421.0
 theme_override_font_sizes/font_size = 47
 text = "0:00	"
+
+[node name="leave" type="Button" parent="."]
+visible = false
+z_index = 10
+offset_left = 879.0
+offset_top = 539.0
+offset_right = 1008.0
+offset_bottom = 587.0
+text = "Leave"

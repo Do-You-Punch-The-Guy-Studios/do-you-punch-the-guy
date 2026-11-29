@@ -15,6 +15,9 @@ var assets = {
 	}
 var inventoryState = {"BEER":0, "ICECREAM":0, "PUNCH":0, "RUTABAGA":0, "TACO":0, 
 	"HOLYGRAIL":0, "GUY": 0, "COFFEE":0, "TOTAL": 0, "RedSquare":0}
+	
+var sellPrice: Dictionary = {"BEER":1, "ICECREAM":1, "PUNCH":1, "RUTABAGA": "NA", "TACO":1, "GUY": 3, "HOLYGRAIL":500, "COFFEE":3}
+
 
 @onready var inventoryContainer = $ScrollContainer/Inventory;
 
@@ -144,7 +147,13 @@ func updateItemNumberValue(itemName):
 func _on_item_clicked(event: InputEvent, itemName: String):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		print("Clicked item: ", itemName)
-
+		#if itemName == "PUNCH":
+			#parent.isPunchDrink = true;
+func sell(event: InputEvent, itemName: String):
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		print("SOLD: ", itemName)
+		#if itemName == "PUNCH":
+			#parent.isPunchDrink = true;
 	
 func _on_item_mouse_entered(item_panel: Control):
 	var sprite = item_panel.get_node("Row").get_child(0)
@@ -157,3 +166,22 @@ func _on_item_mouse_exited(item_panel: Control):
 	var exit_tween = create_tween().set_parallel(true)
 	exit_tween.tween_property(sprite.material, "shader_parameter/halo_width", 0.0, 0.12)
 	exit_tween.tween_property(sprite, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.12)
+	
+func showTooltips():
+	for item in find_children("*", "PanelContainer", true, false):
+		print(item.name.replace("Button", ""))
+		var itemName = item.name.replace("Button", "") 
+		if sellPrice.has(itemName):
+			item.tooltip_text = "$%s" % str(sellPrice[itemName])
+			item.gui_input.disconnect(_on_item_clicked)
+			item.gui_input.connect(sell.bind(itemName))
+
+func hideTooltips():
+	for item in find_children("*", "PanelContainer", true, false):
+		print(item.name.replace("Button", ""))
+		var itemName = item.name.replace("Button", "") 
+		if sellPrice.has(itemName):
+			item.tooltip_text = ""
+			item.gui_input.disconnect(sell)
+			item.gui_input.connect(_on_item_clicked.bind(itemName))
+	
