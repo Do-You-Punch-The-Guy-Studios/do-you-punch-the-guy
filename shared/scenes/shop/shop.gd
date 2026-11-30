@@ -1,8 +1,6 @@
 extends Node2D
 var tween: Tween
 
-@onready var leaveButton = $leave;
-
 var assets = {
 	"BEER": preload("res://shared/assets/items/beer.png"), 
 	"ICECREAM": preload("res://shared/assets/items/icecream.png"), 
@@ -15,44 +13,47 @@ var assets = {
 	"RedSquare": preload("res://shared/assets/items/redSquareForNoReason.png")
 	}
 	
-var stock: Dictionary = {"BEER":0, "ICECREAM":0, "PUNCH":0, "RUTABAGA":0, "TACO":0, "GUY": 0, "TOTAL": 0}
-var price: Dictionary = {"BEER":2, "ICECREAM":2, "PUNCH":3, "RUTABAGA":5, "TACO":2, "GUY": 5, "HOLYGRAIL":1000, "COFFEE":7}
+var stock = {"BEER":0, "ICECREAM":0, "PUNCH":0, "RUTABAGA":0, "TACO":0, "GUY": 0}
+var price = {"BEER":2, "ICECREAM":2, "PUNCH":3, "RUTABAGA":5, "TACO":2, "GUY": 5, "HOLYGRAIL":1000, "COFFEE":7}
 
-@onready var inventoryContainer = $ShopItemsContainer/ItemsForSale;
+@onready var shopContainer = $ShopItemsContainer/ItemsForSale;
+@onready var parent = get_tree().current_scene
 
 func _ready() -> void:
 	stockItems(stock)
 
-func stockItems(inventory:Dictionary):
-		for item in inventory:
-			var value = inventory[item]
-			createItemIconAndNumberAsset(item, value)	
+func stockItems(inventory: Dictionary):
+	for item in inventory:
+		var value = inventory[item]
+		if value > 0:
+			createItemIconAndNumberAsset(item, value)
 
-func updateInventory(addOrRemove: String, itemName: String):
-	if(addOrRemove == "add"):
-		if(stock[itemName] == 0):
-			addItemToInventory(itemName)
+func updateShop(addOrRemove: String, itemName: String):
+	if addOrRemove == "add":
+		if stock[itemName] == 0:
+			addItemToShop(itemName)
 			createItemIconAndNumberAsset(itemName)
 		else:
-			addItemToInventory(itemName)
+			addItemToShop(itemName)
 			updateItemNumberValue(itemName)
-	elif(addOrRemove=="remove"):
-		if(stock[itemName] == 0):
-			removeItemFromInventory(itemName)
-			createItemIconAndNumberAsset(itemName)
+			
+	elif addOrRemove == "remove":
+		if stock[itemName] <= 0:
+			return
+		removeItemFromShop(itemName)
+		if stock[itemName] == 0:
+			var item_panel = shopContainer.get_node_or_null(itemName + "Button")
+			if item_panel:
+				item_panel.queue_free()
 		else:
-			removeItemFromInventory(itemName)
 			updateItemNumberValue(itemName)
+
 		
-func addItemToInventory(itemName:String):
+func addItemToShop(itemName:String):
 	stock[itemName] += 1
-	stock["TOTAL"] += 1
 
-func removeItemFromInventory(itemName:String):
+func removeItemFromShop(itemName:String):
 	stock[itemName] -= 1
-	stock["TOTAL"] -= 1
-	if(stock["TOTAL"] == 0):
-		$PlayerInventory.visible = false;
 		
 func createItemIconAndNumberAsset(itemName: String, amount = 1):
 	var item_panel = PanelContainer.new()
@@ -131,12 +132,12 @@ func createItemIconAndNumberAsset(itemName: String, amount = 1):
 	item_panel.mouse_exited.connect(_on_item_mouse_exited.bind(item_panel))
 	item_panel.gui_input.connect(_purchase_item.bind(itemName))
 
-	inventoryContainer.add_child(item_panel)
+	shopContainer.add_child(item_panel)
 
 
 func updateItemNumberValue(itemName):
 	var path = "%sButton/Row/%slabel" % [itemName, itemName]
-	var node = inventoryContainer.get_node_or_null(path)
+	var node = shopContainer.get_node_or_null(path)
 	if node:
 		node.text = "x %s" % str(stock[itemName])
 	if node:
@@ -145,8 +146,9 @@ func updateItemNumberValue(itemName):
 		
 func _purchase_item(event: InputEvent, itemName: String):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		print("Clicked item: ", itemName)
-
+		updateShop("remove", itemName)
+		parent.modifyInventory("add",itemName)
+		parent.gainOrLoseMoney(price[itemName])
 	
 func _on_item_mouse_entered(item_panel: Control):
 	var sprite = item_panel.get_node("Row").get_child(0)

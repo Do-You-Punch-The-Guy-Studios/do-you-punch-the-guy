@@ -136,6 +136,10 @@ func openShop(shopContents: Dictionary):
 	self.add_child(theShopInstance);
 	$PlayerInventory.showTooltips();
 	
+func sellToShop(itemName: String):
+	theShopInstance.updateShop("add", itemName)
+
+	
 func closeShop():
 	leaveButton.hide();
 	punchArmScene.show();
@@ -149,6 +153,9 @@ func modifyInventory(addOrRemove: String, itemName: String):
 		if(!$PlayerInventory.visible):
 			$PlayerInventory.show();
 	$PlayerInventory.updateInventory(addOrRemove, itemName);
+	
+func gainOrLoseMoney(amount: int):
+	$PlayerInventory.gainOrLoseMoney(amount);
 	
 func _gameLoss(params = ""):
 	nextButton.hide();

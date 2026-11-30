@@ -17,25 +17,33 @@ var inventoryState = {"BEER":0, "ICECREAM":0, "PUNCH":0, "RUTABAGA":0, "TACO":0,
 	"HOLYGRAIL":0, "GUY": 0, "COFFEE":0, "TOTAL": 0, "RedSquare":0}
 	
 var sellPrice: Dictionary = {"BEER":1, "ICECREAM":1, "PUNCH":1, "RUTABAGA": "NA", "TACO":1, "GUY": 3, "HOLYGRAIL":500, "COFFEE":3}
-
-
+var money = 0;
+@onready var moneyText = $Money;
+@onready var parent = get_tree().current_scene
 @onready var inventoryContainer = $ScrollContainer/Inventory;
 
 func updateInventory(addOrRemove: String, itemName: String):
-	if(addOrRemove == "add"):
-		if(inventoryState[itemName] == 0):
+	if addOrRemove == "add":
+		if inventoryState[itemName] == 0:
 			addItemToInventory(itemName)
 			createItemIconAndNumberAsset(itemName)
 		else:
 			addItemToInventory(itemName)
 			updateItemNumberValue(itemName)
-	elif(addOrRemove=="remove"):
-		if(inventoryState[itemName] == 0):
-			removeItemFromInventory(itemName)
-			createItemIconAndNumberAsset(itemName)
+			
+	elif addOrRemove == "remove":
+		if inventoryState[itemName] <= 0:
+			return
+			
+		removeItemFromInventory(itemName)
+		
+		if inventoryState[itemName] == 0:
+			var item_panel = inventoryContainer.get_node_or_null(itemName + "Button")
+			if item_panel:
+				item_panel.queue_free()
 		else:
-			removeItemFromInventory(itemName)
 			updateItemNumberValue(itemName)
+
 		
 func addItemToInventory(itemName:String):
 	inventoryState[itemName] += 1
@@ -45,7 +53,7 @@ func removeItemFromInventory(itemName:String):
 	inventoryState[itemName] -= 1
 	inventoryState["TOTAL"] -= 1
 	if(inventoryState["TOTAL"] == 0):
-		$PlayerInventory.visible = false;
+		hide()
 		
 func createItemIconAndNumberAsset(itemName: String):
 	var item_panel = PanelContainer.new()
@@ -143,17 +151,25 @@ func updateItemNumberValue(itemName):
 	if node:
 		node.text='x %s' % [str(inventoryState[itemName])]
 		
-		
 func _on_item_clicked(event: InputEvent, itemName: String):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var is_shop_open = get_tree().current_scene.find_child("TheShop", true, false)
+		print(is_shop_open)
+		if is_shop_open != null:
+			_sell_item(itemName)
+		else:
+			_use_item(itemName)
+
+func _sell_item(itemName: String):
+	if itemName != "RUTABAGA":
+		updateInventory("remove", itemName)
+		parent.sellToShop(itemName)
+		gainOrLoseMoney(sellPrice[itemName])
+		
+func _use_item(itemName: String):
 		print("Clicked item: ", itemName)
-		#if itemName == "PUNCH":
-			#parent.isPunchDrink = true;
-func sell(event: InputEvent, itemName: String):
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		print("SOLD: ", itemName)
-		#if itemName == "PUNCH":
-			#parent.isPunchDrink = true;
+		if itemName == "PUNCH":
+			parent.isPunchDrink = true;
 	
 func _on_item_mouse_entered(item_panel: Control):
 	var sprite = item_panel.get_node("Row").get_child(0)
@@ -173,8 +189,6 @@ func showTooltips():
 		var itemName = item.name.replace("Button", "") 
 		if sellPrice.has(itemName):
 			item.tooltip_text = "$%s" % str(sellPrice[itemName])
-			item.gui_input.disconnect(_on_item_clicked)
-			item.gui_input.connect(sell.bind(itemName))
 
 func hideTooltips():
 	for item in find_children("*", "PanelContainer", true, false):
@@ -182,6 +196,11 @@ func hideTooltips():
 		var itemName = item.name.replace("Button", "") 
 		if sellPrice.has(itemName):
 			item.tooltip_text = ""
-			item.gui_input.disconnect(sell)
-			item.gui_input.connect(_on_item_clicked.bind(itemName))
 	
+func gainOrLoseMoney(amount: int):
+	money += amount;
+	if money > 0:
+		moneyText.show();
+	else:
+		moneyText.hide();
+	moneyText.text = "$%s" % money

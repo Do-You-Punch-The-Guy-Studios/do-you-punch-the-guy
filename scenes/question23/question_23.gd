@@ -34,7 +34,7 @@ func _shop_pressed():
 	yesButton.hide()
 	noButton.hide()
 	shop.hide()
-	parent.openShop({"BEER": 1, "PUNCH": 1})
+	parent.openShop({"BEER": 1, "PUNCH": 1, "ICECREAM":1, "RUTABAGA":1, "TACO":1, "GUY": 1, })
 
 func doLightswitchRave() -> void:
 	var colors: Array[Color] = [

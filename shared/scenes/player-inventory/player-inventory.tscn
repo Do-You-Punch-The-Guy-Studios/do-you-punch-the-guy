@@ -28,3 +28,14 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(335.00003, 599)
 scale = Vector2(0.37082937, 0.40080687)
 texture = ExtResource("7_1tuda")
+
+[node name="Money" type="Label" parent="."]
+visible = false
+z_index = 7
+offset_left = 856.0
+offset_top = 44.885498
+offset_right = 1456.7429
+offset_bottom = 111.8855
+theme_override_font_sizes/font_size = 47
+text = "$0"
+horizontal_alignment = 2
