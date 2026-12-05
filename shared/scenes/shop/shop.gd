@@ -17,6 +17,8 @@ var stock = {"BEER":0, "ICECREAM":0, "PUNCH":0, "RUTABAGA":0, "TACO":0, "GUY": 0
 var price = {"BEER":2, "ICECREAM":2, "PUNCH":3, "RUTABAGA":5, "TACO":2, "GUY": 5, "HOLYGRAIL":1000, "COFFEE":7}
 
 @onready var shopContainer = $ShopItemsContainer/ItemsForSale;
+@onready var punchAudio = preload("res://shared/scenes/shop/assets/351304__deleted_user_96253__cha-ching.wav")
+@onready var audioPlayer = $AudioStreamPlayer2D;
 @onready var parent = get_tree().current_scene
 
 func _ready() -> void:
@@ -36,6 +38,8 @@ func updateShop(addOrRemove: String, itemName: String):
 		else:
 			addItemToShop(itemName)
 			updateItemNumberValue(itemName)
+			audioPlayer.stream = punchAudio
+			audioPlayer.play()
 			
 	elif addOrRemove == "remove":
 		if stock[itemName] <= 0:
@@ -146,9 +150,13 @@ func updateItemNumberValue(itemName):
 		
 func _purchase_item(event: InputEvent, itemName: String):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		updateShop("remove", itemName)
-		parent.modifyInventory("add",itemName)
-		parent.gainOrLoseMoney(price[itemName])
+		var money = get_tree().current_scene.find_child("PlayerInventory", true, false).money
+		if money >= price[itemName]:
+			updateShop("remove", itemName)
+			parent.modifyInventory("add",itemName)
+			parent.gainOrLoseMoney(price[itemName] * -1)
+			audioPlayer.stream = punchAudio
+			audioPlayer.play()
 	
 func _on_item_mouse_entered(item_panel: Control):
 	var sprite = item_panel.get_node("Row").get_child(0)

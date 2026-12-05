@@ -10,6 +10,7 @@ script = ExtResource("1_a6kuu")
 
 [node name="background" type="ColorRect" parent="."]
 z_index = 1
+z_as_relative = false
 offset_left = -28.0
 offset_top = -2.0
 offset_right = 1373.0

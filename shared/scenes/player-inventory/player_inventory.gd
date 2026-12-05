@@ -18,9 +18,10 @@ var inventoryState = {"BEER":0, "ICECREAM":0, "PUNCH":0, "RUTABAGA":0, "TACO":0,
 	
 var sellPrice: Dictionary = {"BEER":1, "ICECREAM":1, "PUNCH":1, "RUTABAGA": "NA", "TACO":1, "GUY": 3, "HOLYGRAIL":500, "COFFEE":3}
 var money = 0;
-@onready var moneyText = $Money;
+@onready var moneyText = $MoneyLabel;
 @onready var parent = get_tree().current_scene
-@onready var inventoryContainer = $ScrollContainer/Inventory;
+@onready var inventoryContainer = $InventoryGroup/ScrollContainer/Inventory;
+@onready var inventory = $InventoryGroup;
 
 func updateInventory(addOrRemove: String, itemName: String):
 	if addOrRemove == "add":
@@ -48,12 +49,14 @@ func updateInventory(addOrRemove: String, itemName: String):
 func addItemToInventory(itemName:String):
 	inventoryState[itemName] += 1
 	inventoryState["TOTAL"] += 1
+	inventory.show()
+
 
 func removeItemFromInventory(itemName:String):
 	inventoryState[itemName] -= 1
 	inventoryState["TOTAL"] -= 1
 	if(inventoryState["TOTAL"] == 0):
-		hide()
+		inventory.hide()
 		
 func createItemIconAndNumberAsset(itemName: String):
 	var item_panel = PanelContainer.new()
@@ -154,7 +157,6 @@ func updateItemNumberValue(itemName):
 func _on_item_clicked(event: InputEvent, itemName: String):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var is_shop_open = get_tree().current_scene.find_child("TheShop", true, false)
-		print(is_shop_open)
 		if is_shop_open != null:
 			_sell_item(itemName)
 		else:
@@ -185,22 +187,21 @@ func _on_item_mouse_exited(item_panel: Control):
 	
 func showTooltips():
 	for item in find_children("*", "PanelContainer", true, false):
-		print(item.name.replace("Button", ""))
 		var itemName = item.name.replace("Button", "") 
 		if sellPrice.has(itemName):
 			item.tooltip_text = "$%s" % str(sellPrice[itemName])
 
 func hideTooltips():
 	for item in find_children("*", "PanelContainer", true, false):
-		print(item.name.replace("Button", ""))
 		var itemName = item.name.replace("Button", "") 
 		if sellPrice.has(itemName):
 			item.tooltip_text = ""
 	
 func gainOrLoseMoney(amount: int):
-	money += amount;
+	money += amount;	
+	moneyText.text = "$%s" % money
+
 	if money > 0:
-		moneyText.show();
+		moneyText.visible = true;
 	else:
 		moneyText.hide();
-	moneyText.text = "$%s" % money
