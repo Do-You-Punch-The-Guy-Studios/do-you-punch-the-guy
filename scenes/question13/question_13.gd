@@ -12,9 +12,11 @@ func _yes_pressed():
 	parent._yes_pressed()
 	yesButton.hide()
 	noButton.hide()
-	await get_tree().create_timer(.25).timeout
-	$Purpledinoface.hide();
-	$PurpleDinoPunched.show();
+	if not parent.isPunchDrink:
+
+		await get_tree().create_timer(.25).timeout
+		$Purpledinoface.hide();
+		$PurpleDinoPunched.show();
 	
 func _no_pressed():
 	parent._no_pressed()

@@ -11,12 +11,13 @@ func _ready():
 	noButton.pressed.connect(_no_pressed);
 
 func _yes_pressed():
-	parent._yes_pressed()
-	yesButton.hide()
-	noButton.hide()
-	await get_tree().create_timer(.25).timeout
-	tysonFace.hide();
-	tysonPunched.show();
+	if not parent.isPunchDrink:
+		parent._yes_pressed()
+		yesButton.hide()
+		noButton.hide()
+		await get_tree().create_timer(.25).timeout
+		tysonFace.hide();
+		tysonPunched.show();
 	
 func _no_pressed():
 	parent._no_pressed()

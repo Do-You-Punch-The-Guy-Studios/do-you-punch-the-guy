@@ -11,15 +11,17 @@ extends Node2D
 func _ready():
 	yesButton.pressed.connect(_yes_pressed);
 	noButton.pressed.connect(_no_pressed);
+	parent.modifyInventory("add","PUNCH")
 
 func _yes_pressed():
 	parent._yes_pressed()
 	yesButton.hide()
 	noButton.hide()
-	await get_tree().create_timer(.25).timeout
-	theGuyFaceSprite.hide();
-	theGuyFacePunchedSprite.show();
-	$DadWordBaloon.show();
+	if not parent.isPunchDrink:
+		await get_tree().create_timer(.25).timeout
+		theGuyFaceSprite.hide();
+		theGuyFacePunchedSprite.show();
+		$DadWordBaloon.show();
 	
 func _no_pressed():
 	parent._no_pressed()

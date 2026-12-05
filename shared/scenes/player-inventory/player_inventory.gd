@@ -22,6 +22,26 @@ var money = 0;
 @onready var parent = get_tree().current_scene
 @onready var inventoryContainer = $InventoryGroup/ScrollContainer/Inventory;
 @onready var inventory = $InventoryGroup;
+var punch_cursor: TextureRect
+
+func _ready() -> void:
+	var layer = CanvasLayer.new()
+	layer.layer = 128
+	add_child(layer)
+	
+	punch_cursor = TextureRect.new()
+	punch_cursor.texture = assets["PUNCH"]
+	punch_cursor.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	punch_cursor.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	punch_cursor.size = Vector2(64, 64)
+	punch_cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	punch_cursor.hide()
+	layer.add_child(punch_cursor)
+
+func _process(_delta: float) -> void:
+	if punch_cursor.visible:
+		punch_cursor.position = get_viewport().get_mouse_position() - Vector2(32, 32)
+
 
 func updateInventory(addOrRemove: String, itemName: String):
 	if addOrRemove == "add":
@@ -170,8 +190,19 @@ func _sell_item(itemName: String):
 		
 func _use_item(itemName: String):
 		print("Clicked item: ", itemName)
-		if itemName == "PUNCH":
-			parent.isPunchDrink = true;
+		if itemName == "PUNCH" && parent.isPunchDrink == false:
+			print(parent.isPunchDrink)
+			parent.isPunchDrink = true
+			punch_cursor.show()
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		if itemName == "PUNCH" && parent.isPunchDrink == true:
+			unPunch()
+			
+func unPunch():
+	Input.set_custom_mouse_cursor(null, Input.CURSOR_ARROW)
+	Input.set_custom_mouse_cursor(null, Input.CURSOR_POINTING_HAND)
+
+
 	
 func _on_item_mouse_entered(item_panel: Control):
 	var sprite = item_panel.get_node("Row").get_child(0)

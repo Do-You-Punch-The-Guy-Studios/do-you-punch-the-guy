@@ -96,10 +96,6 @@
 		"yesTags":["ASSHOLE"],
 	},
 	"25": {
-		"question":"A guy punches you, do you punch the guy?",
-		"yes": true,
-		"no": true,
-		"option3": false,
 		"yesTags":["WIN"],
 		"noTags":["LOSE"],
 		"onQuestion": {"setTimer": 15, "animate":"guyPunchesYou", "shop": false, "inventory": false, },
