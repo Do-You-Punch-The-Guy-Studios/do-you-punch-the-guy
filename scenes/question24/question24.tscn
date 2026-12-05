@@ -55,7 +55,7 @@ scale = Vector2(2, 2)
 z_index = 10
 custom_minimum_size = Vector2(300, 125)
 layout_mode = 2
-text = "Question 1: Do you punch the guy?"
+text = "Question 24: Some guy tries to kiss your girlfriend, do you punch the guy?"
 autowrap_mode = 3
 metadata/_edit_use_anchors_ = true
 

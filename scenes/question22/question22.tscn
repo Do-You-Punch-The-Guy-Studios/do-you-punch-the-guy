@@ -84,6 +84,6 @@ text = "Wait...they have TACOS?!"
 
 [node name="TacoTruck" type="Sprite2D" parent="."]
 z_index = 1
-position = Vector2(489, 394)
+position = Vector2(501, 400)
 scale = Vector2(0.58555555, 0.60555553)
 texture = ExtResource("5_78v4g")

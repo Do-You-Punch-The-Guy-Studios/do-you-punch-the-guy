@@ -8,12 +8,10 @@ extends Node2D
 @onready var parent = get_parent()
 
 func _ready():
-	parent.gainOrLoseMoney(2)
 	doLightswitchRave()
 	yesButton.pressed.connect(_yes_pressed);
 	noButton.pressed.connect(_no_pressed);
 	shop.pressed.connect(_shop_pressed);
-	parent.modifyInventory("add","TACO")
 
 func _yes_pressed():
 	parent._yes_pressed()
