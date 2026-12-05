@@ -1,7 +1,7 @@
 extends Node2D
 
+var punch_cursor: TextureRect
 var tween: Tween
-
 var assets = {
 	"BEER": preload("res://shared/assets/items/beer.png"), 
 	"ICECREAM": preload("res://shared/assets/items/icecream.png"), 
@@ -22,7 +22,6 @@ var money = 0;
 @onready var parent = get_tree().current_scene
 @onready var inventoryContainer = $InventoryGroup/ScrollContainer/Inventory;
 @onready var inventory = $InventoryGroup;
-var punch_cursor: TextureRect
 
 func _ready() -> void:
 	var layer = CanvasLayer.new()

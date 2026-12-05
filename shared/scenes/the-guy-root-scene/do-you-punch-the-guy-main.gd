@@ -21,12 +21,13 @@ var choices = [
 	false, false, false, false, false, false, false, false, false, false, false,
 	false, false, false, false, false, false, false, false, false, false, false,
 ];
-
+@onready var audioPlayer = $AudioStreamPlayer2D;
 @onready var nextButton = $NextButton;
 @onready var leaveButton = $leave;
 @onready var punchArmScene = $PunchArmScene;
 @onready var timerText = $TimerText;
 @onready var timer = $Timer;
+@onready var sipAudio = preload("res://shared/assets/sound/Sip.wav")
 @onready var theShop = preload("res://shared/scenes/shop/theShop.tscn");
 @onready var youLoseScene = preload("res://shared/scenes/you-loose-scene/you-lose-scene.tscn")
 @onready var questionScenes = {
@@ -111,6 +112,8 @@ func _yes_pressed():
 	if !isPunchDrink:
 		punchArmScene.animatePunch()
 	else:
+		audioPlayer.stream = sipAudio
+		audioPlayer.play()
 		modifyInventory("remove", "PUNCH")
 		$PlayerInventory.unPunch()
 	await get_tree().create_timer(.25).timeout
