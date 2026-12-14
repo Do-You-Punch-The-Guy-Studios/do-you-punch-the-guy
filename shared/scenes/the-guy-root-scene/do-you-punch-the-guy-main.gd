@@ -1,5 +1,6 @@
 extends Node
 
+var selectedPunchArm = 'default'
 var currentQuestionIndex = 0;
 var currentQuestion: Variant;
 var nextQuestionIndex  = 1;
@@ -73,6 +74,7 @@ func _process(_delta):
 		timerText.text = "%02d:%02d" % timeLeft()
 
 func _ready():
+	setPunchArmSkin(selectedPunchArm)
 	timer.timeout.connect(_on_timer_timeout)
 	leaveButton.pressed.connect(closeShop);
 	nextButton.pressed.connect(_nextButtonPressed);
@@ -102,7 +104,7 @@ func changeQuestion() -> void:
 	currentQuestionIndex = nextQuestionIndex
 	nextQuestionIndex = questionIndexes.back()
 	questionIndexes.pop_back()
-	currentQuestionIndex =28;
+	currentQuestionIndex =29;
 	currentQuestion = questionScenes["question" + str(currentQuestionIndex)].instantiate()
 	self.add_child(currentQuestion)
 	nextButton.move_to_front();
@@ -134,7 +136,11 @@ func _option_3_pressed(option3String):
 func _nextButtonPressed():
 	nextButton.hide()
 	changeQuestion()
-		
+	
+func setPunchArmSkin(punchArmSkin: String):
+	punchArmScene.switchPunchArm(punchArmSkin)
+
+	
 func openShop(shopContents: Dictionary):
 	punchArmScene.hide();
 	leaveButton.show();

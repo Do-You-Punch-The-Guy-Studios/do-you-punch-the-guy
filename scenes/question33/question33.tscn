@@ -1,5 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://ctk85a38iexhn"]
+[gd_scene load_steps=9 format=3 uid="uid://ctk85a38iexhn"]
 
+[ext_resource type="Script" uid="uid://d3y67xofjvum4" path="res://scenes/question33/question_33.gd" id="1_cukdj"]
 [ext_resource type="Texture2D" uid="uid://bggywibmcgm6f" path="res://shared/assets/theGuyface.png" id="1_xoljl"]
 [ext_resource type="Texture2D" uid="uid://b62op58vfseyn" path="res://shared/assets/theGuyBody.png" id="2_cukdj"]
 [ext_resource type="Texture2D" uid="uid://tyb48i5nuqlh" path="res://scenes/question33/assets/banditBody.png" id="2_ix2qd"]
@@ -9,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://rxg2wm3pnqd5" path="res://scenes/question33/assets/banditMask.png" id="5_ojgl0"]
 
 [node name="Question33" type="Node2D"]
+script = ExtResource("1_cukdj")
 
 [node name="background" type="ColorRect" parent="."]
 z_index = 1
@@ -16,6 +18,7 @@ offset_left = -28.0
 offset_top = -2.0
 offset_right = 1373.0
 offset_bottom = 831.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="theAction" type="Sprite2D" parent="."]

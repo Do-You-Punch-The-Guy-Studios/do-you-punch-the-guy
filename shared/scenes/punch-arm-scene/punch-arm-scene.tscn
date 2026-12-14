@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://decyyidmqqfx4"]
+[gd_scene load_steps=5 format=3 uid="uid://decyyidmqqfx4"]
 
 [ext_resource type="Script" uid="uid://d4f8nchp1knob" path="res://shared/scenes/punch-arm-scene/punch_arm_scene.gd" id="1_88hg6"]
 [ext_resource type="Texture2D" uid="uid://ch242dcvooimx" path="res://shared/assets/pow-effect.png" id="3_wiwtk"]
+[ext_resource type="Texture2D" uid="uid://dps8fax8auocy" path="res://shared/scenes/punch-arm-scene/assets/cowPrintPunchArm.png" id="4_4dox8"]
 [ext_resource type="Texture2D" uid="uid://6wxse0tkv7q8" path="res://shared/scenes/punch-arm-scene/assets/punch-arm.png" id="4_o7l6a"]
 
 [node name="Punch Arm Scene" type="Node2D"]
@@ -25,3 +26,10 @@ texture = ExtResource("3_wiwtk")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 z_index = 1
+
+[node name="CowPrintPunchArm" type="Sprite2D" parent="."]
+visible = false
+z_index = 6
+position = Vector2(1006, 679)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_4dox8")

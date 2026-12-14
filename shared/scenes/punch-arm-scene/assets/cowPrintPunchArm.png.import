@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dps8fax8auocy"
-path="res://.godot/imported/cowPrintPunchArm.png-01d06903dc13f4f1738a570c5f725960.ctex"
+path="res://.godot/imported/cowPrintPunchArm.png-30378a5128361c6f9744854d9a0ebc1a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/question29/cowPrintPunchArm.png"
-dest_files=["res://.godot/imported/cowPrintPunchArm.png-01d06903dc13f4f1738a570c5f725960.ctex"]
+source_file="res://shared/scenes/punch-arm-scene/assets/cowPrintPunchArm.png"
+dest_files=["res://.godot/imported/cowPrintPunchArm.png-30378a5128361c6f9744854d9a0ebc1a.ctex"]
 
 [params]
 

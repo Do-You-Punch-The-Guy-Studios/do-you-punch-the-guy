@@ -1,10 +1,12 @@
-[gd_scene load_steps=4 format=3 uid="uid://d18h2ant8o6l3"]
+[gd_scene load_steps=5 format=3 uid="uid://d18h2ant8o6l3"]
 
+[ext_resource type="Script" uid="uid://12dq6wlvdg3m" path="res://scenes/question31/question_31.gd" id="1_5hmgs"]
 [ext_resource type="Texture2D" uid="uid://bggywibmcgm6f" path="res://shared/assets/theGuyface.png" id="2_ulvh0"]
 [ext_resource type="Texture2D" uid="uid://b62op58vfseyn" path="res://shared/assets/theGuyBody.png" id="4_y0p0y"]
 [ext_resource type="Texture2D" uid="uid://bdakvotptkdq6" path="res://shared/assets/theGuyfacePunched.png" id="6_3ni5o"]
 
 [node name="Question31" type="Node2D"]
+script = ExtResource("1_5hmgs")
 
 [node name="background" type="ColorRect" parent="."]
 z_index = 1
@@ -12,6 +14,7 @@ offset_left = -28.0
 offset_top = -2.0
 offset_right = 1373.0
 offset_bottom = 831.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="theAction" type="Sprite2D" parent="."]

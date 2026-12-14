@@ -1,8 +1,12 @@
 extends Node2D
-@onready var punchArm = $theAction/PunchArm;
 @onready var powEffectSprite = $theAction/PowEffect;
 @onready var punchAudio = preload("res://shared/assets/sound/797925__artninja__tmnt_2012_brad_myers_inspired_punches_04072025.wav")
 @onready var audioPlayer = $AudioStreamPlayer2D;
+@onready var punchArmLibrary = {
+	"default": $theAction/PunchArm, 
+	"cowPunchArm": $CowPrintPunchArm, 
+	}
+@onready var punchArm = punchArmLibrary["default"];
 
 func animatePunch():
 	var initialX = punchArm.position.x +2;
@@ -22,3 +26,8 @@ func animatePunch():
 	powEffectSprite.hide();
 	await get_tree().create_timer(.25).timeout
 	punchArm.position = punchArm.position.lerp(initialPosition, 1 - exp(-4))
+	
+func switchPunchArm(selectedPunchArm:String):
+	punchArm.hide()
+	punchArm = punchArmLibrary[selectedPunchArm]
+	punchArm.show()
