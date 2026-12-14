@@ -16,7 +16,6 @@ scale = Vector2(1.1240741, 1.1207455)
 texture = ExtResource("2_phoeg")
 
 [node name="PlayerInventory" parent="." instance=ExtResource("2_fh1cr")]
-visible = false
 z_index = 10
 position = Vector2(27, -4)
 

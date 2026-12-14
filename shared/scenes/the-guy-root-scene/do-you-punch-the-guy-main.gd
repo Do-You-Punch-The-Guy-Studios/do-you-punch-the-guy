@@ -27,6 +27,7 @@ var choices = [
 @onready var punchArmScene = $PunchArmScene;
 @onready var timerText = $TimerText;
 @onready var timer = $Timer;
+@onready var inventory = $PlayerInventory;
 @onready var sipAudio = preload("res://shared/assets/sound/Sip.wav")
 @onready var theShop = preload("res://shared/scenes/shop/theShop.tscn");
 @onready var youLoseScene = preload("res://shared/scenes/you-loose-scene/you-lose-scene.tscn")
@@ -101,7 +102,7 @@ func changeQuestion() -> void:
 	currentQuestionIndex = nextQuestionIndex
 	nextQuestionIndex = questionIndexes.back()
 	questionIndexes.pop_back()
-	currentQuestionIndex =25;
+	currentQuestionIndex =28;
 	currentQuestion = questionScenes["question" + str(currentQuestionIndex)].instantiate()
 	self.add_child(currentQuestion)
 	nextButton.move_to_front();
@@ -115,7 +116,7 @@ func _yes_pressed():
 		audioPlayer.stream = sipAudio
 		audioPlayer.play()
 		modifyInventory("remove", "PUNCH")
-		$PlayerInventory.unPunch()
+		inventory.unPunch()
 	await get_tree().create_timer(.25).timeout
 	choices[currentQuestionIndex]='yes'
 	nextButton.show();
@@ -142,7 +143,7 @@ func openShop(shopContents: Dictionary):
 	theShopInstance = theShop.instantiate()
 	theShopInstance.stock = shopContents
 	self.add_child(theShopInstance);
-	$PlayerInventory.showTooltips();
+	inventory.showTooltips();
 	
 func sellToShop(itemName: String):
 	theShopInstance.updateShop("add", itemName)
@@ -154,16 +155,14 @@ func closeShop():
 	for label in find_children("Question", "Label", true, false):
 		label.show()
 	self.remove_child(theShopInstance)
-	$PlayerInventory.hideTooltips();
+	inventory.hideTooltips();
 	
 func modifyInventory(addOrRemove: String, itemName: String):
 	if(addOrRemove == 'add'):
-		if(!$PlayerInventory.visible):
-			$PlayerInventory.show();
-	$PlayerInventory.updateInventory(addOrRemove, itemName);
+		inventory.updateInventory(addOrRemove, itemName);
 	
 func gainOrLoseMoney(amount: int):
-	$PlayerInventory.gainOrLoseMoney(amount);
+	inventory.gainOrLoseMoney(amount);
 	
 func _gameLoss(params = ""):
 	nextButton.hide();

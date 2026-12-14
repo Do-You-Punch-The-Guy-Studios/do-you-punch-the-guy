@@ -44,6 +44,8 @@ func _process(_delta: float) -> void:
 
 func updateInventory(addOrRemove: String, itemName: String):
 	if addOrRemove == "add":
+		if(!inventoryContainer.visible):
+			inventoryContainer.show();
 		if inventoryState[itemName] == 0:
 			addItemToInventory(itemName)
 			createItemIconAndNumberAsset(itemName)
@@ -228,6 +230,8 @@ func hideTooltips():
 			item.tooltip_text = ""
 	
 func gainOrLoseMoney(amount: int):
+	if(!moneyText.visible):
+			moneyText.show();
 	money += amount;	
 	moneyText.text = "$%s" % money
 

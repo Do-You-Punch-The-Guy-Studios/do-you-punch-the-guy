@@ -98,40 +98,16 @@
 	"25": {
 		"yesTags":["WIN"],
 		"noTags":["LOSE"],
-		"onQuestion": {"setTimer": 15, "animate":"guyPunchesYou", "shop": false, "inventory": false, },
-		"onYes":false,
-		"onNo": false,
-		"isActive": true
 	},
 	"26": {
-		"question":"Machine gun fire all around, explosions overhead, do you punch the guy?",
-		"yes": true,
-		"no": true,
-		"option3": false,
 		"yesTags":["WIN"],
 		"noTags":["LOSE"],
-		"onQuestion": false,
-		"onYes":false,
-		"onNo": false,
-		"isActive": true
 	},
 	"27": {
-		"question":"The guy at StoreBunks asks you for your name, and for your order. The cup comes back with the name 'Rutabaga', do you punch the guy?",
-		"yes": true,
-		"no": true,
-		"option3": false,
 		"yesTags":["WIN"],
 		"noTags":["LOSE"],
-		"onQuestion":{"inventory":"COFFEE","setTimer": false, "animate":false, "shop": false,},
-		"onYes":false,
-		"onNo": false,
-		"isActive": true
 	},
 	"28": {
-		"question":"$500,000... do you punch the guy?",
-		"yes": true,
-		"no": true,
-		"option3": false,
 		"yesTags":["MEAN", "UNDERSTANDABLE"],
 		"noTags":[],
 		"onQuestion": false,
