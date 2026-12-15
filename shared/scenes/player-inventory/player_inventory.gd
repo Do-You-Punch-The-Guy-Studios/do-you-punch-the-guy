@@ -234,6 +234,9 @@ func gainOrLoseMoney(amount: int):
 			moneyText.show();
 	money += amount;	
 	moneyText.text = "$%s" % money
+	
+func loseAllMoney():
+	gainOrLoseMoney(-money)
 
 	if money > 0:
 		moneyText.visible = true;

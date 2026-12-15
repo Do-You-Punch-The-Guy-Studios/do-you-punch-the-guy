@@ -118,12 +118,8 @@
 		"noTags":["LOSE"],
 	},
 	"31": {
-			"onQuestion":{"inventory":false,"setTimer": false, "shop": false,"animate":false, "money": 5},
-		"onNo":{"inventory":false,"setTimer": false, "shop": false,"animate":"loseAllMoney"},
-		"onYes":false,
 		"yesTags":["WIN"],
 		"noTags":["WIMP"],
-		"isActive": true
 	},
 	"32": {
 		"question":"High Noon... 10 paces then DRAW! (or do you punch the guy?)",

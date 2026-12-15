@@ -169,6 +169,9 @@ func modifyInventory(addOrRemove: String, itemName: String):
 	
 func gainOrLoseMoney(amount: int):
 	inventory.gainOrLoseMoney(amount);
+
+func loseAllMoney():
+	inventory.loseAllMoney();
 	
 func _gameLoss(params = ""):
 	nextButton.hide();

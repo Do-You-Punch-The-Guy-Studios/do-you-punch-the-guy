@@ -22,6 +22,8 @@ func _yes_pressed():
 		theGuyFacePunchedSprite.show();
 	
 func _no_pressed():
+	yesButton.hide()
+	noButton.hide()
 	parent._no_pressed()
 	await get_tree().create_timer(.25, true).timeout
 	$GuyFist.show();
@@ -37,6 +39,4 @@ func _no_pressed():
 	await get_tree().create_timer(.25).timeout
 	var t2 = create_tween().set_parallel(true)
 	t2.tween_property($GuyFist, "scale", Vector2(0,0), .5)
-	parent.gainOrLoseMoney(-5)
-	yesButton.hide()
-	noButton.hide()
+	parent.loseAllMoney()
