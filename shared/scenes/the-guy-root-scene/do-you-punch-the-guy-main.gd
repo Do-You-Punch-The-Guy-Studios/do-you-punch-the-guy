@@ -66,6 +66,7 @@ var choices = [
 	"question31":preload("res://scenes/question31/question31.tscn"),
 	"question32":preload("res://scenes/question32/question32.tscn"),
 	"question33":preload("res://scenes/question33/question33.tscn"),
+	"question34":preload("res://scenes/question34/question34.tscn"),
 
 	};
 	
@@ -104,7 +105,7 @@ func changeQuestion() -> void:
 	currentQuestionIndex = nextQuestionIndex
 	nextQuestionIndex = questionIndexes.back()
 	questionIndexes.pop_back()
-	currentQuestionIndex =33;
+	currentQuestionIndex =34;
 	currentQuestion = questionScenes["question" + str(currentQuestionIndex)].instantiate()
 	self.add_child(currentQuestion)
 	nextButton.move_to_front();

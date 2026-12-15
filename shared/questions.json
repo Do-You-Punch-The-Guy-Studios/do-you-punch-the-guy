@@ -126,24 +126,10 @@
 		"noTags":["LOSE"],
 	},
 	"33": {
-		"question":"You and your crew are amidst a jewel heist.  The guy is about to round the corner and spot your friend who is dangling between a bunch of laser alarms, do you punch the guy?",
-		"yes": true,
-		"no": true,
-		"option3": false,
 		"yesTags":["CRIME", "UNDERSTANDABLE"],
-		"noTags":[],
-		"onQuestion":false,
-		"onYes":false,
-		"onNo": false,
-		"isActive": true
 	},
 	"34": {
-		"question":"You are sitting on a bus, there is a guy. Do you punch the guy?",
-		"yes": true,
-		"no": true,
 		"yesTags":["MEAN"],
-		"noTags":[],
-		"isActive": true
 	},
 	"35": {
 		"question":"You are at your friend's birthday party and there is a guy you don't know. Do you punch the guy?",
