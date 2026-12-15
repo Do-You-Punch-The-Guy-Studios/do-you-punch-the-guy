@@ -132,12 +132,7 @@
 		"yesTags":["MEAN"],
 	},
 	"35": {
-		"question":"You are at your friend's birthday party and there is a guy you don't know. Do you punch the guy?",
-		"yes": true,
-		"no": true,
 		"yesTags":["MEAN", "BARFIGHT"],
-		"noTags":[],
-		"isActive": true
 	},
 	"36": {
 		"question":"Bear hunting in the cold crisp winter dawn.  You see a guy sitting next to a tree, you think he might be staring at you directly. Do you punch the guy?",
