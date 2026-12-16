@@ -136,13 +136,7 @@
 		"yesTags":["MEAN", "BARFIGHT"],
 	},
 	"36": {
-		"question":"Bear hunting in the cold crisp winter dawn.  You see a guy sitting next to a tree, you think he might be staring at you directly. Do you punch the guy?",
-		"yes": true,
-		"no": true,
-		"yesTags":[],
-		"noTags":[],
 		"onYes":"was this guy the bear?",
-		"isActive": true
 	},
 	"37": {
 		"question":"Beer Run, everyone chips in except one guy, do you punch the guy?",
