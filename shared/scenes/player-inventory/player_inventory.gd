@@ -152,13 +152,6 @@ func createItemIconAndNumberAsset(itemName: String):
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(label)
-	else:
-		var rectangle = ColorRect.new()
-		rectangle.z_index = 5
-		rectangle.color = Color("#504545")
-		rectangle.custom_minimum_size = Vector2(64, 64)
-		rectangle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(rectangle)
 
 	item_panel.mouse_entered.connect(_on_item_mouse_entered.bind(item_panel))
 	item_panel.mouse_exited.connect(_on_item_mouse_exited.bind(item_panel))
