@@ -111,19 +111,21 @@ func changeQuestion() -> void:
 	self.add_child(currentQuestion)
 	nextButton.move_to_front();
 	
-func _yes_pressed():
-	
+func _yes_pressed() -> void:
 	hideTimer()
-	if !isPunchDrink:
+	var was_punch_drink: bool = isPunchDrink
+	if not was_punch_drink:
 		punchArmScene.animatePunch()
 	else:
 		audioPlayer.stream = sipAudio
 		audioPlayer.play()
-		modifyInventory("remove", "PUNCH")
+		inventory.updateInventory("remove", "PUNCH")
+	await get_tree().create_timer(0.25).timeout
+	if was_punch_drink:
 		inventory.unPunch()
-	await get_tree().create_timer(.25).timeout
-	choices[currentQuestionIndex]='yes'
-	nextButton.show();
+	choices[currentQuestionIndex] = "yes"
+	nextButton.show()
+
 	
 func _no_pressed():
 	hideTimer()
@@ -166,7 +168,6 @@ func closeShop():
 	inventory.hideTooltips();
 	
 func modifyInventory(addOrRemove: String, itemName: String):
-	if(addOrRemove == 'add'):
 		inventory.updateInventory(addOrRemove, itemName);
 	
 func gainOrLoseMoney(amount: int):

@@ -185,16 +185,17 @@ func _sell_item(itemName: String):
 func _use_item(itemName: String):
 		print("Clicked item: ", itemName)
 		if itemName == "PUNCH" && parent.isPunchDrink == false:
-			print(parent.isPunchDrink)
 			parent.isPunchDrink = true
 			punch_cursor.show()
 			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-		if itemName == "PUNCH" && parent.isPunchDrink == true:
-			unPunch()
 			
-func unPunch():
-	Input.set_custom_mouse_cursor(null, Input.CURSOR_ARROW)
-	Input.set_custom_mouse_cursor(null, Input.CURSOR_POINTING_HAND)
+func unPunch() -> void:
+	punch_cursor.hide()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if parent != null:
+		parent.isPunchDrink = false
+
+
 
 
 	

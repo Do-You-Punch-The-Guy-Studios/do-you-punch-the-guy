@@ -127,6 +127,7 @@
 	},
 	"33": {
 		"yesTags":["CRIME", "UNDERSTANDABLE"],
+		"noTags": ["lose"]
 	},
 	"34": {
 		"yesTags":["MEAN"],

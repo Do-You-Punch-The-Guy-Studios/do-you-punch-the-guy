@@ -25,10 +25,7 @@ func _no_pressed():
 	
 func on_scrollbar_input(value):
 	var max_scroll_value = $ScrollContainer.scroll_vertical.max_value
-	print(max_scroll_value)
 	var container_height = $ScrollContainer.size.y
 	if value >= max_scroll_value - container_height - 5:
-		print('this')
-			#playSound
 		parent.modifyInventory('add', 'RUTABAGA')
 	
