@@ -16,9 +16,10 @@ offset_right = 130.0
 offset_bottom = 604.0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="InventoryGroup"]
+z_index = 1
 layout_mode = 0
 offset_right = 714.0
-offset_bottom = 69.0
+offset_bottom = 75.0
 
 [node name="Inventory" type="BoxContainer" parent="InventoryGroup/ScrollContainer"]
 layout_mode = 2
