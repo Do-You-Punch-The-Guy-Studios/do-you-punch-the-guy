@@ -109,7 +109,7 @@ func changeQuestion() -> void:
 	nextQuestionIndex = questionIndexes.back()
 	questionIndexes.pop_back()
 	
-	currentQuestionIndex = 35
+	currentQuestionIndex = 36
 	currentQuestion = questionScenes["question" + str(currentQuestionIndex)].instantiate()
 	self.add_child(currentQuestion)
 	nextButton.move_to_front()
