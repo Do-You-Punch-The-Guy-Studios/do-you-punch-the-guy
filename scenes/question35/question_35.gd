@@ -7,13 +7,6 @@ extends Node2D
 @onready var theGuyFacePunchedSprite = $theAction/TheGuyfacePunched;
 
 func _ready() -> void:
-	parent.modifyInventory("add","COFFEE")
-	parent.modifyInventory("add","BEER")
-	parent.modifyInventory("add","RUTABAGA")
-	parent.modifyInventory("add","HOLYGRAIL")
-	parent.modifyInventory("add","GUY")
-	parent.modifyInventory("add","PUNCH")
-	parent.modifyInventory("add","TACO")
 
 
 	yesButton.pressed.connect(_yes_pressed);

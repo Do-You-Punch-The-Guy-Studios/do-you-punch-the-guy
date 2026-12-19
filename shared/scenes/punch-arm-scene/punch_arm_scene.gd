@@ -8,24 +8,44 @@ extends Node2D
 	}
 @onready var punchArm = punchArmLibrary["default"];
 
-func animatePunch():
-	var initialX = punchArm.position.x +2;
-	var initialY = punchArm.position.y +4.5;
-	var initialPosition = Vector2(initialX, initialY)
-	var newYPosition = punchArm.position.y - 250;
-	var newXPosition = punchArm.position.x - 100;
-	var newPosition = Vector2(newXPosition, newYPosition )
+func animatePunch(param: String = ""):
+	var initialPosition: Vector2 = punchArm.position
+	var initialScale: Vector2 = punchArm.scale
+	var initialPowScale: Vector2 = powEffectSprite.scale
+	
+	var targetPosition := Vector2(initialPosition.x - 100, initialPosition.y - 250)
+	var targetScale: Vector2 = initialScale
+	var targetPowScale: Vector2 = initialPowScale
+	
+	if param == "punchTheBear":
+		targetPosition = Vector2(initialPosition.x - 500, initialPosition.y - 190)
+		targetScale = Vector2(1, 1)
+		targetPowScale = initialPowScale * (targetScale.x / initialScale.x)
 
-	punchArm.position = punchArm.position.lerp(newPosition, 1 - exp(-4))
+	var punchTween = create_tween().set_parallel(true)
+	punchTween.tween_property(punchArm, "position", targetPosition, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	punchTween.tween_property(punchArm, "scale", targetScale, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	
 	audioPlayer.stream = punchAudio
 	audioPlayer.play()
-	await get_tree().create_timer(.25).timeout
-	powEffectSprite.show();
-	await get_tree().create_timer(.25).timeout
-	powEffectSprite.hide();
-	await get_tree().create_timer(.25).timeout
-	punchArm.position = punchArm.position.lerp(initialPosition, 1 - exp(-4))
+	
+	await get_tree().create_timer(0.25).timeout
+	
+	# Position and scale PowEffect at FistTip's final destination
+	var fistTip: Marker2D = punchArm.get_node("FistTip")
+	powEffectSprite.global_position = fistTip.global_position
+	powEffectSprite.scale = targetPowScale
+	powEffectSprite.show()
+	
+	await get_tree().create_timer(0.25).timeout
+	powEffectSprite.hide()
+	powEffectSprite.scale = initialPowScale
+	await get_tree().create_timer(0.25).timeout
+	
+	var returnTween = create_tween().set_parallel(true)
+	returnTween.tween_property(punchArm, "position", initialPosition, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	returnTween.tween_property(punchArm, "scale", initialScale, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+
 	
 func switchPunchArm(selectedPunchArm:String):
 	punchArm.hide()

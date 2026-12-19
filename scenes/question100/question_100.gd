@@ -10,7 +10,7 @@ extends Node2D
 func _ready() -> void:
 	#await get_tree().create_timer(.25, true).timeout
 	#var t = create_tween().set_parallel(true)
-	#t.tween_property($GuyFist, "scale", Vector2(1,1), .5)	
+	#t._property($GuyFist, "scale", Vector2(1,1), .5)	
 	#await get_tree().create_timer(.25).timeout
 	#audioPlayer.stream = punchAudio
 	#audioPlayer.play()

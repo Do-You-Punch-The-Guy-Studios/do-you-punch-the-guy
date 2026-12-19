@@ -68,6 +68,8 @@ var choices = [
 	"question33":preload("res://scenes/question33/question33.tscn"),
 	"question34":preload("res://scenes/question34/question34.tscn"),
 	"question35":preload("res://scenes/question35/question35.tscn"),
+	"question36":preload("res://scenes/question36/question36.tscn"),
+	"question37":preload("res://scenes/question37/question37.tscn"),
 
 	};
 	
@@ -89,33 +91,34 @@ func _ready():
 	questionIndexes.shuffle();
 	changeQuestion();
 	
-func changeQuestion() -> void:		
+func changeQuestion() -> void:
 	hideTimer()
-	if(!skip):
+	
+	# Always free the previous question instance directly
+	if is_instance_valid(currentQuestion):
 		self.remove_child(currentQuestion)
-	else:
-		skip=false;
-	if(currentQuestionIndex > 1):
-		var path = "Question%d" % currentQuestionIndex
-		var node = get_node_or_null(path)
-		if(node):
-			node.queue_free()
+		currentQuestion.queue_free()
+		currentQuestion = null
+	
+	skip = false
+
 	if questionIndexes.is_empty():
-		print("All numbers have been used!");
+		print("All numbers have been used!")
 		
 	currentQuestionIndex = nextQuestionIndex
 	nextQuestionIndex = questionIndexes.back()
 	questionIndexes.pop_back()
-	currentQuestionIndex =35;
+	
+	currentQuestionIndex = 35
 	currentQuestion = questionScenes["question" + str(currentQuestionIndex)].instantiate()
 	self.add_child(currentQuestion)
-	nextButton.move_to_front();
-	
-func _yes_pressed() -> void:
+	nextButton.move_to_front()
+
+func _yes_pressed(optionalParam: String = '') -> void:
 	hideTimer()
 	var was_punch_drink: bool = isPunchDrink
 	if not was_punch_drink:
-		punchArmScene.animatePunch()
+		punchArmScene.animatePunch(optionalParam)
 	else:
 		audioPlayer.stream = sipAudio
 		audioPlayer.play()

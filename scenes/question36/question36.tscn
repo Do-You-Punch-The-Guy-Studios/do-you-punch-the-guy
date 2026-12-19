@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://c365mdl6f1o3e"]
 
-[ext_resource type="Script" uid="uid://bak2vsy0110pw" path="res://scenes/question35/question_35.gd" id="1_mps6h"]
+[ext_resource type="Script" uid="uid://bak2vsy0110pw" path="res://scenes/question36/question_36.gd" id="1_15ca6"]
 [ext_resource type="Texture2D" uid="uid://bggywibmcgm6f" path="res://shared/assets/theGuyface.png" id="2_de267"]
 [ext_resource type="Texture2D" uid="uid://b62op58vfseyn" path="res://shared/assets/theGuyBody.png" id="3_5axyn"]
 [ext_resource type="Texture2D" uid="uid://bdakvotptkdq6" path="res://shared/assets/theGuyfacePunched.png" id="4_15ca6"]
@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://rgyjp2npcsfa" path="res://scenes/question36/assets/hunting hat.png" id="7_sl2ye"]
 
 [node name="Question36" type="Node2D"]
-script = ExtResource("1_mps6h")
+script = ExtResource("1_15ca6")
 
 [node name="background" type="ColorRect" parent="."]
 z_index = 1
