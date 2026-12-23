@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bdakvotptkdq6" path="res://shared/assets/theGuyfacePunched.png" id="4_1jdi2"]
 [ext_resource type="Texture2D" uid="uid://tbe0xvf1gpql" path="res://scenes/question9/assets/door.png" id="5_pm5wy"]
 
-[node name="Question 9" type="Node2D"]
+[node name="Question9" type="Node2D"]
 script = ExtResource("1_w0vy8")
 
 [node name="background" type="ColorRect" parent="."]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://c365mdl6f1o3e"]
 
-[ext_resource type="Script" uid="uid://bak2vsy0110pw" path="res://scenes/question35/question_35.gd" id="1_sbb3j"]
+[ext_resource type="Script" uid="uid://bak2vsy0110pw" path="res://scenes/question100/question_100.gd" id="1_sbb3j"]
 [ext_resource type="Texture2D" uid="uid://dn5pkyp0wf1df" path="res://scenes/question3/assets/bar.png" id="2_tr1pi"]
 [ext_resource type="Texture2D" uid="uid://bggywibmcgm6f" path="res://shared/assets/theGuyface.png" id="2_ulvh0"]
 [ext_resource type="Texture2D" uid="uid://3am6c3o0ie6n" path="res://shared/assets/items/Punch.png" id="3_sbb3j"]
