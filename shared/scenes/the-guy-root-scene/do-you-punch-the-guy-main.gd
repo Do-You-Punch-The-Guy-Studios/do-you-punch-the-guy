@@ -94,7 +94,6 @@ func _ready():
 func changeQuestion() -> void:
 	hideTimer()
 	
-	# Always free the previous question instance directly
 	if is_instance_valid(currentQuestion):
 		self.remove_child(currentQuestion)
 		currentQuestion.queue_free()
@@ -104,15 +103,19 @@ func changeQuestion() -> void:
 
 	if questionIndexes.is_empty():
 		print("All numbers have been used!")
-		
+	currentQuestionIndex = 35;
 	currentQuestionIndex = nextQuestionIndex
 	nextQuestionIndex = questionIndexes.back()
 	questionIndexes.pop_back()
 	
-	currentQuestionIndex = 36
+	
 	currentQuestion = questionScenes["question" + str(currentQuestionIndex)].instantiate()
 	self.add_child(currentQuestion)
 	nextButton.move_to_front()
+
+func fadeOnChangeQuestion():
+	FadeTransitionScene.change_scene("", changeQuestion, 0.25)
+
 
 func _yes_pressed(optionalParam: String = '') -> void:
 	hideTimer()
@@ -142,7 +145,7 @@ func _option_3_pressed(option3String):
 	
 func _nextButtonPressed():
 	nextButton.hide()
-	changeQuestion()
+	fadeOnChangeQuestion()
 	
 func setPunchArmSkin(punchArmSkin: String):
 	punchArmScene.switchPunchArm(punchArmSkin)

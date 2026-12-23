@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://c8ofbufdikkxh"]
+
+[ext_resource type="Script" uid="uid://beiogi17glylc" path="res://shared/scenes/fade-transition-scene/fade_transition_scene.gd" id="1_sb8yi"]
+
+[node name="FadeTransitionScene" type="CanvasLayer"]
+script = ExtResource("1_sb8yi")
+
+[node name="background" type="ColorRect" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+offset_left = -28.0
+offset_top = -2.0
+offset_right = 1373.0
+offset_bottom = 831.0
+color = Color(0, 0, 0, 1)
