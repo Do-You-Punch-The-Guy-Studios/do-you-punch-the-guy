@@ -3,7 +3,8 @@ extends Node2D
 @onready var yesButton = $YesButton;
 @onready var noButton = $NoButton;
 @onready var parent = get_parent()
-
+@onready var theGuyFaceSprite = $theAction/TheGuyface;
+@onready var theGuyFacePunchedSprite = $theAction/TheGuyfacePunched;
 		
 func _ready():
 	parent.setTimer(12)
@@ -12,10 +13,13 @@ func _ready():
 	
 
 func _yes_pressed():
-	rutabaga.hide()
 	parent._yes_pressed()
 	yesButton.hide()
 	noButton.hide()
+	if not parent.isPunchDrink:
+		await get_tree().create_timer(.25).timeout
+		theGuyFaceSprite.hide();
+		theGuyFacePunchedSprite.show();
 		
 func _no_pressed():
 	rutabaga.hide()

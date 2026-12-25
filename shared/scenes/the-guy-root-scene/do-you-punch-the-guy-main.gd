@@ -1,6 +1,6 @@
 extends Node
 
-var selectedPunchArm = 'default'
+var selectedPunchArm = 'peachy'
 var currentQuestionIndex = 0;
 var currentQuestion: Variant;
 var nextQuestionIndex  = 1;
@@ -78,6 +78,7 @@ func _process(_delta):
 		timerText.text = "%02d:%02d" % timeLeft()
 
 func _ready():
+	nextQuestionIndex = FadeTransitionScene.startingLevel
 	setPunchArmSkin(selectedPunchArm)
 	timer.timeout.connect(_on_timer_timeout)
 	leaveButton.pressed.connect(closeShop);
@@ -103,8 +104,10 @@ func changeQuestion() -> void:
 
 	if questionIndexes.is_empty():
 		print("All numbers have been used!")
-	currentQuestionIndex = 35;
-	currentQuestionIndex = nextQuestionIndex
+	#currentQuestionIndex = 35;
+	currentQuestionIndex = nextQuestionIndex	
+	Unlockables.unlock_level(currentQuestionIndex)
+
 	nextQuestionIndex = questionIndexes.back()
 	questionIndexes.pop_back()
 	

@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @onready var background: ColorRect = $background
 var is_transitioning: bool = false
+var startingLevel = 1
 
 func _ready() -> void:
 	layer = 100

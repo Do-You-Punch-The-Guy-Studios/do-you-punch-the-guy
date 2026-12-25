@@ -17,6 +17,11 @@ config/features=PackedStringArray("4.5", "GL Compatibility")
 [autoload]
 
 FadeTransitionScene="*res://shared/scenes/fade-transition-scene/fade-transition-scene.tscn"
+Unlockables="*res://shared/scripts/unlockables.gd"
+
+[editor]
+
+script/search_in_file_extensions=PackedStringArray("gd", "gdshader", "tscn")
 
 [rendering]
 

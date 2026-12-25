@@ -71,7 +71,7 @@ func play_intro_sequence() -> void:
 
 func displayMenu() -> void:
 	logoSmall.hide()
-	var target_pos = logoSmall.position - Vector2(80, 0) # Subtract from X to move further left
+	var target_pos = logoSmall.position - Vector2(80, 0)
 	
 	var dock_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	dock_tween.tween_property(logo, "position", target_pos, 0.45)
@@ -91,10 +91,10 @@ func _quitGame() -> void:
 	get_tree().quit()
 	
 func _levelSelect():
-	FadeTransitionScene.change_scene("res://shared/scenes/the-guy-root-scene/the-guy-root-scene.tscn")
+	FadeTransitionScene.change_scene("res://shared/scenes/level-select/level-select.tscn")
 	
 func _achevements():
-	FadeTransitionScene.change_scene("res://shared/scenes/the-guy-root-scene/the-guy-root-scene.tscn")
+	FadeTransitionScene.change_scene('res://shared/scenes/achevements/achevements.tscn')
 
 func _unlockables():
-	FadeTransitionScene.change_scene("res://shared/scenes/the-guy-root-scene/the-guy-root-scene.tscn")
+	FadeTransitionScene.change_scene("res://shared/scenes/unlockables/unlockables.tscn")

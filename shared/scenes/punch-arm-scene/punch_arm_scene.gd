@@ -3,10 +3,17 @@ extends Node2D
 @onready var punchAudio = preload("res://shared/assets/sound/797925__artninja__tmnt_2012_brad_myers_inspired_punches_04072025.wav")
 @onready var audioPlayer = $AudioStreamPlayer2D;
 @onready var punchArmLibrary = {
-	"default": $theAction/PunchArm, 
-	"cowPunchArm": $CowPrintPunchArm, 
+	"peachy": preload("res://shared/scenes/punch-arm-scene/assets/punch-arm.png"), 
+	"cowPunchArm": preload("res://shared/scenes/punch-arm-scene/assets/cowPrintPunchArm.png"), 
 	}
-@onready var punchArm = punchArmLibrary["default"];
+@onready var punchArm = $theAction/PunchArm;
+@onready var parent = get_parent()
+
+var defaultPunchArm = 'peachy'
+
+func _ready():
+	if parent.selectedPunchArm != defaultPunchArm:
+		switchPunchArm(parent.selectedPunchArm)
 
 func animatePunch(param: String = ""):
 	var initialPosition: Vector2 = punchArm.position
@@ -31,7 +38,6 @@ func animatePunch(param: String = ""):
 	
 	await get_tree().create_timer(0.25).timeout
 	
-	# Position and scale PowEffect at FistTip's final destination
 	var fistTip: Marker2D = punchArm.get_node("FistTip")
 	powEffectSprite.global_position = fistTip.global_position
 	powEffectSprite.scale = targetPowScale
@@ -48,6 +54,6 @@ func animatePunch(param: String = ""):
 
 	
 func switchPunchArm(selectedPunchArm:String):
-	punchArm.hide()
-	punchArm = punchArmLibrary[selectedPunchArm]
-	punchArm.show()
+	var old_visual_size: Vector2 = punchArm.texture.get_size() * punchArm.scale
+	punchArm.texture = punchArmLibrary[selectedPunchArm]
+	punchArm.scale = old_visual_size / punchArmLibrary[selectedPunchArm].get_size()

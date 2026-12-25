@@ -46,7 +46,7 @@ scale = Vector2(2, 2)
 z_index = 10
 custom_minimum_size = Vector2(300, 125)
 layout_mode = 2
-text = "Question 21: You are on planet Zurn with your away team, the captain decides to remove his shirt in a gratuatist beefcake manner, do you punch the guy?"
+text = "Question 21: You are on planet Zurn with your away team, the captain decides to remove his shirt in a gratuitous beefcake manner, do you punch the guy?"
 autowrap_mode = 3
 metadata/_edit_use_anchors_ = true
 
